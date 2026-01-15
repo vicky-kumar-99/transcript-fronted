@@ -1,0 +1,147 @@
+/*  RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*  BODY */
+body {
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #020617, #020617 60%, #000);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  color: #e5e7eb;
+}
+
+/*  APP CONTAINER  */
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 20px;
+  text-align: center;
+}
+
+/*  TITLE */
+.app h1 {
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 600;
+  color: #e2e8f0;
+  letter-spacing: 0.4px;
+}
+
+/* SUB TEXT */
+.app p {
+  font-size: 0.95rem;
+  color: #94a3b8;
+}
+
+/* BUTTON*/
+button {
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  color: #020617;
+  background: linear-gradient(135deg, #22d3ee, #38bdf8);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 30px rgba(56, 189, 248, 0.25);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+
+canvas {
+  width: 180px; 
+  height: 180px;
+  border-radius: 50%;
+  
+  
+  background: radial-gradient(circle, #0f172a 40%, #020617 100%);
+  
+  
+  box-shadow: 
+    0 0 20px rgba(56, 189, 248, 0.4),      
+    0 0 40px rgba(139, 92, 246, 0.2),      
+    inset 0 0 20px rgba(56, 189, 248, 0.1); 
+
+  
+  animation: pulse-glow 2s infinite ease-in-out;
+  
+  border: 2px solid rgba(56, 189, 248, 0.3);
+  transition: all 0.2s ease;
+}
+
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(56, 189, 248, 0.6);
+    transform: scale(1.02);
+  }
+  100% {
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+    transform: scale(1);
+  }
+}
+
+.output {
+  width: 100%;
+  max-width: 520px;
+  min-height: 90px;
+  padding: 16px 18px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(56, 189, 248, 0.25);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: #f8fafc;
+  text-align: left;
+  backdrop-filter: blur(8px);
+}
+
+
+.output:empty::before {
+  content: "Your speech will appear here...";
+  color: #94a3b8;
+}
+
+
+@media (max-width: 768px) {
+  canvas {
+    width: 100px;
+    height: 100px;
+  }
+
+  .output {
+    font-size: 0.95rem;
+  }
+}
+
+@media (max-width: 420px) {
+  button {
+    width: 100%;
+    max-width: 280px;
+  }
+
+  canvas {
+    width: 80px;
+    height: 80px;
+  }
+}
